@@ -1,33 +1,32 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+/*
+  Tailwind v4 changed the default `border` color from gray-200 to
+  `currentColor`. Many elements here use a bare `border` class and expect
+  the old light-gray look, so we restore the v3 default for borders/inputs.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
   }
 }
 
+/*
+  This app is designed for a light theme (black text on white). The old
+  prefers-color-scheme dark block flipped text to white while leaving the
+  background white, which made text and field borders invisible — so we
+  keep a single, stable light theme.
+*/
 body {
-  color: rgb(var(--foreground-rgb));
-  /* background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb)); */
+  color: #000;
+  background: #fff;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* Tailwind v4 defines custom utilities with @utility instead of @layer. */
+@utility text-balance {
+  text-wrap: balance;
 }
